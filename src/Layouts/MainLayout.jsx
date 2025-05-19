@@ -2,6 +2,7 @@ import React, { Suspense } from 'react';
 import { Outlet } from 'react-router';
 import Loading from '../Component/Loading';
 import Navbar from '../Component/Navbar';
+import Footer from '../Component/Footer';
 
 const MainLayout = () => {
     return (
@@ -9,11 +10,16 @@ const MainLayout = () => {
             <nav>
                 <Navbar></Navbar>
             </nav>
-            <div>
+
+            <main>
                 <Suspense fallback={<Loading></Loading>}>
                     <Outlet></Outlet>
                 </Suspense>
-            </div>
+            </main>
+
+            <footer>
+                <Footer></Footer>
+            </footer>
         </div>
     );
 };

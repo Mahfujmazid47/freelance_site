@@ -1,0 +1,37 @@
+import React from 'react';
+import { Link } from 'react-router';
+
+const Login = () => {
+
+    const handleSubmit = e => {
+        e.preventDefault();
+    }
+
+    return (
+        <div className='flex justify-center items-center py-52 h-screen'>
+            <div className="card bg-base-100 mx-auto w-full max-w-sm shrink-0 shadow-2xl">
+                <div className="card-body">
+                    <h1 className="text-center mb-4 text-red-400 text-5xl font-bold">Login now!</h1>
+                    <form onSubmit={handleSubmit} className="fieldset">
+
+                        {/* Email  */}
+                        <label className="label">Email</label>
+                        <input type="email" name='email' className="input mb-4" placeholder="Email" />
+
+                        {/* Password  */}
+                        <label className="label">Password</label>
+                        <input type="password" name='password' className="input mb-4" placeholder="Password" />
+
+                        <div><a className="link link-hover">Forgot password?</a></div>
+
+                        <button className="btn mt-4 bg-red-400 text-white md:px-4 transition-all hover:font-semibold hover:rounded hover:duration-300 hover:ease-in-out hover:transform hover:scale-105 active:scale-95 hover:shadow-lg">Login</button>
+
+                        <p className='text-center mt-4'>New to this website? Please <Link className='text-red-400 underline font-bold' to="/register">Register</Link></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default Login;

@@ -1,18 +1,61 @@
 import { createBrowserRouter } from "react-router";
 import MainLayout from "../Layouts/MainLayout";
 import Home from "../Pages/Home";
+import ErrorPage from "../Component/ErrorPage";
+import Login from "../Pages/Login";
+import Register from "../Pages/Register";
+import BrowseTasks from "../Pages/BrowseTasks";
+import AddTask from "../Pages/AddTask";
+import PostedTasks from "../Pages/PostedTasks";
+import ContactDetails from "../Component/ContactDetails";
 
 const router = createBrowserRouter([
-  {
-    path: "/",
-    Component: MainLayout,
-    children: [
-        {
-            index: true,
-            Component: Home,
-        },
-    ]
-  },
+    {
+        path: "/",
+        Component: MainLayout,
+        children: [
+            {
+                index: true,
+                Component: Home,
+            },
+            {
+                path: "/login",
+                Component: Login
+            },
+            {
+                path: "/register",
+                Component: Register
+            },
+            {
+                path: "/browseTasks",
+                Component: BrowseTasks
+            },
+            {
+                path: "/addTask",
+                Component: AddTask
+            },
+            {
+                path: "/postedTasks",
+                Component: PostedTasks
+            },
+            {
+                path: "/contactDetails",
+                Component: ContactDetails
+            },
+            {
+                path: "/postedTasks",
+                Component: PostedTasks
+            },
+            {
+                path: "/postedTasks",
+                Component: PostedTasks
+            },
+        ]
+    },
+    {
+        path: "/*",
+        Component: ErrorPage
+    }
 ]);
 
 export default router;
