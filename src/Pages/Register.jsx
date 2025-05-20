@@ -1,10 +1,27 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { Link } from 'react-router';
+import { AuthContext } from '../Provider/AuthProvider';
 
 const Register = () => {
+    const {createUser} = useContext(AuthContext);
 
     const handleSubmit = e => {
         e.preventDefault();
+        const form = e.target;
+        const formData = new FormData(form);
+        const {email, password, ...restInfo} = Object.fromEntries(formData.entries());
+        console.log(email, password, restInfo);
+
+        createUser(email, password)
+        .then(result =>{
+            const user = result.user;
+            console.log(user);
+        })
+        .catch(error => {
+            console.log(error);
+        })
+
+
     }
 
     return (

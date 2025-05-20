@@ -1,14 +1,29 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { Link } from 'react-router';
+import { AuthContext } from '../Provider/AuthProvider';
 
 const Login = () => {
+    const {logIn} = useContext(AuthContext);
 
     const handleSubmit = e => {
         e.preventDefault();
+        const form = e.target;
+        const email = form.email.value;
+        const password = form.password.value;
+        // console.log(email,password)
+
+        logIn(email,password)
+        .then(result => {
+            const user = result.user;
+            console.log(user);
+        })
+        .catch(error => {
+            console.log(error)
+        })
     }
 
     return (
-        <div className='flex justify-center items-center py-52 h-screen'>
+        <div className='flex justify-center items-center py-56 h-screen'>
             <div className="card bg-base-100 mx-auto w-full max-w-sm shrink-0 shadow-2xl">
                 <div className="card-body">
                     <h1 className="text-center mb-4 text-red-400 text-5xl font-bold">Login now!</h1>
