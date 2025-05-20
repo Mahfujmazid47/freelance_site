@@ -8,6 +8,7 @@ import BrowseTasks from "../Pages/BrowseTasks";
 import AddTask from "../Pages/AddTask";
 import PostedTasks from "../Pages/PostedTasks";
 import ContactDetails from "../Component/ContactDetails";
+import Terms from "../Component/Terms";
 
 const router = createBrowserRouter([
     {
@@ -43,8 +44,8 @@ const router = createBrowserRouter([
                 Component: ContactDetails
             },
             {
-                path: "/postedTasks",
-                Component: PostedTasks
+                path: "/terms",
+                Component: Terms
             },
             {
                 path: "/postedTasks",
