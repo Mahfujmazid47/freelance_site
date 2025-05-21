@@ -1,10 +1,11 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../Provider/AuthProvider';
 import Swal from 'sweetalert2';
 
 const Register = () => {
     const { createUser, updateUserProfile, setUser } = useContext(AuthContext);
+    const [errorMessage, setErrorMessage] = useState('');
     const navigate = useNavigate();
 
     const handleSubmit = e => {
@@ -13,11 +14,26 @@ const Register = () => {
         const formData = new FormData(form);
         const { email, password, name, photo } = Object.fromEntries(formData.entries());
         // console.log(email, password, restInfo);
+        setErrorMessage('');
+
+        if(password.length < 6){
+            setErrorMessage("Password must be at least 6 characters");
+            return
+        }
+        else if(!/[A-Z]/.test(password)){
+            setErrorMessage("Password must contain at least one uppercase letter");
+            return
+        }
+        else if(!/[a-z]/.test(password)){
+            setErrorMessage("Password must contain at least one Lowercase letter");
+            return
+        }
 
         createUser(email, password)
             .then(result => {
                 const user = result.user;
                 // console.log(user);
+
 
                 updateUserProfile({ displayName: name, photoURL: photo })
                     .then(() => {
@@ -37,7 +53,7 @@ const Register = () => {
                     })
             })
             .catch(error => {
-                console.log(error);
+                setErrorMessage(error.code);
             })
 
 
@@ -64,9 +80,10 @@ const Register = () => {
 
                         {/* Password  */}
                         <label className="label">Password</label>
-                        <input type="password" name='password' className="input mb-4" placeholder="Password" required />
+                        <input type="password" name='password' className="input " placeholder="Password" required />
 
-                        <div><a className="link link-hover">Forgot password?</a></div>
+                        <p className='font-semibold text-red-500'>{errorMessage}</p>
+
                         <button className="btn mt-4 bg-red-400 text-white md:px-4 transition-all hover:font-semibold hover:rounded hover:duration-300 hover:ease-in-out hover:transform hover:scale-105 active:scale-95 hover:shadow-lg">Register</button>
 
                         <p className='text-center mt-4'>Already have an account? Please <Link className='text-red-400 underline font-bold' to="/login">Login</Link></p>

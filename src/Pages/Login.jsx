@@ -1,10 +1,11 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../Provider/AuthProvider';
 import Swal from 'sweetalert2';
 
 const Login = () => {
-    const { logIn } = useContext(AuthContext);
+    const { logIn, setUser } = useContext(AuthContext);
+    const [errorMessage, setErrorMessage] = useState('');
     const navigate = useNavigate();
     const location = useLocation();
     // console.log(location)
@@ -15,6 +16,7 @@ const Login = () => {
         const email = form.email.value;
         const password = form.password.value;
         // console.log(email,password)
+        setErrorMessage('')
 
         logIn(email, password)
             .then(result => {
@@ -28,10 +30,11 @@ const Login = () => {
                     showConfirmButton: false,
                     timer: 1500
                 });
+                setUser(user);
 
             })
             .catch(error => {
-                console.log(error)
+                setErrorMessage(error.code)
             })
     }
 
@@ -48,7 +51,9 @@ const Login = () => {
 
                         {/* Password  */}
                         <label className="label">Password</label>
-                        <input type="password" name='password' className="input mb-4" placeholder="Password" />
+                        <input type="password" name='password' className="input" placeholder="Password" />
+
+                        <p className='font-semibold text-red-500'>{errorMessage}</p>
 
                         <div><a className="link link-hover">Forgot password?</a></div>
 
