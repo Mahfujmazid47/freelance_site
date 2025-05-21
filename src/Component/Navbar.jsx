@@ -92,11 +92,11 @@ const Navbar = () => {
                         <>
                             <div className="dropdown dropdown-hover dropdown-end cursor-pointer">
 
-                                <div className='bg-gray-200 rounded-full'>
-                                    <img className='w-10 p-1' src={user.photoURL} alt="" />
+                                <div className=''>
+                                    <img className='w-10 rounded-full' src={user.photoURL} alt="" />
                                 </div>
                                 <ul tabIndex={0} className="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
-                                    <li className='py-2'>User name: {user.displayName}</li>
+                                    <li className='py-4 text-xl font-semibold text-center'>{user.displayName}</li>
                                     <button onClick={handleLogOut} className='btn bg-red-400 text-white md:px-4 transition-all hover:font-semibold hover:rounded hover:duration-300 hover:ease-in-out hover:transform hover:scale-105 active:scale-95 hover:shadow-lg'>Log Out</button>
                                 </ul>
                             </div>

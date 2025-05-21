@@ -1,6 +1,7 @@
 import React from 'react';
 import Slider from '../Component/Slider';
 import FeaturedTasks from '../Component/FeaturedTasks';
+import Step from '../Component/Step';
 
 const Home = () => {
     return (
@@ -14,6 +15,11 @@ const Home = () => {
             {/* Featured Tasks Section */}
             <section>
                 <FeaturedTasks></FeaturedTasks>
+            </section>
+
+            {/* steps section */}
+            <section>
+                <Step></Step>
             </section>
         </div>
     );
