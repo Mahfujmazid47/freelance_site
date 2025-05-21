@@ -9,6 +9,7 @@ import AddTask from "../Pages/AddTask";
 import PostedTasks from "../Pages/PostedTasks";
 import ContactDetails from "../Component/ContactDetails";
 import Terms from "../Component/Terms";
+import PrivateRoute from "../Provider/PrivateRoute";
 
 const router = createBrowserRouter([
     {
@@ -33,11 +34,15 @@ const router = createBrowserRouter([
             },
             {
                 path: "/addTask",
-                Component: AddTask
+                element: <PrivateRoute>
+                    <AddTask />
+                </PrivateRoute>
             },
             {
                 path: "/postedTasks",
-                Component: PostedTasks
+                element: <PrivateRoute>
+                    <PostedTasks />
+                </PrivateRoute>
             },
             {
                 path: "/contactDetails",

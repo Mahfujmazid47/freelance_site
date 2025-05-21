@@ -1,9 +1,13 @@
 import React, { useContext } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../Provider/AuthProvider';
+import Swal from 'sweetalert2';
 
 const Login = () => {
-    const {logIn} = useContext(AuthContext);
+    const { logIn } = useContext(AuthContext);
+    const navigate = useNavigate();
+    const location = useLocation();
+    // console.log(location)
 
     const handleSubmit = e => {
         e.preventDefault();
@@ -12,14 +16,23 @@ const Login = () => {
         const password = form.password.value;
         // console.log(email,password)
 
-        logIn(email,password)
-        .then(result => {
-            const user = result.user;
-            console.log(user);
-        })
-        .catch(error => {
-            console.log(error)
-        })
+        logIn(email, password)
+            .then(result => {
+                const user = result.user;
+                // console.log(user);
+                navigate(`${location.state ? location.state : '/'}`)
+                Swal.fire({
+                    position: "center",
+                    icon: "success",
+                    title: "Login Successful",
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+
+            })
+            .catch(error => {
+                console.log(error)
+            })
     }
 
     return (

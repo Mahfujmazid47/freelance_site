@@ -1,6 +1,7 @@
 import React, { useContext } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../Provider/AuthProvider';
+import Swal from 'sweetalert2';
 
 const Register = () => {
     const { createUser, updateUserProfile, setUser } = useContext(AuthContext);
@@ -22,8 +23,15 @@ const Register = () => {
                     .then(() => {
                         setUser({ ...user, displayName: name, photoURL: photo });
                         navigate('/');
+                        Swal.fire({
+                            position: "center",
+                            icon: "success",
+                            title: "Registration Successful",
+                            showConfirmButton: false,
+                            timer: 1500
+                        });
                     })
-                    .catch(error =>{
+                    .catch(error => {
                         console.log(error);
                         setUser(user);
                     })
