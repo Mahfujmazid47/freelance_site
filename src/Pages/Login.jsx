@@ -65,7 +65,7 @@ const Login = () => {
     }
 
     return (
-        <div className='flex justify-center items-center py-56 h-screen'>
+        <div className='flex justify-center items-center py-70 h-screen'>
             <div className="card bg-base-100 mx-auto w-full max-w-sm shrink-0 shadow-2xl">
                 <div className="card-body">
                     <h1 className="text-center mb-4 text-red-400 text-5xl font-bold">Login now!</h1>
