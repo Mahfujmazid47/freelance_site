@@ -2,10 +2,12 @@ import React, { useContext, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../Provider/AuthProvider';
 import Swal from 'sweetalert2';
+import { FaEye, FaEyeSlash } from 'react-icons/fa';
 
 const Login = () => {
     const { logIn, setUser } = useContext(AuthContext);
     const [errorMessage, setErrorMessage] = useState('');
+    const [isVisible, setIsVisible] = useState(false);
     const navigate = useNavigate();
     const location = useLocation();
     // console.log(location)
@@ -36,6 +38,10 @@ const Login = () => {
             .catch(error => {
                 setErrorMessage(error.code)
             })
+    };
+
+    const handleIsVisible = () => {
+        setIsVisible(!isVisible);
     }
 
     return (
@@ -49,9 +55,18 @@ const Login = () => {
                         <label className="label">Email</label>
                         <input type="email" name='email' className="input mb-4" placeholder="Email" />
 
-                        {/* Password  */}
-                        <label className="label">Password</label>
-                        <input type="password" name='password' className="input" placeholder="Password" />
+                        <div className='relative'>
+                            {/* Password  */}
+                            <label className="label">Password</label>
+                            <input type={isVisible ? "text" : "password"} name='password' className="input" placeholder="Password" />
+
+                            <button onClick={handleIsVisible} 
+                            type='button'
+                            className='absolute top-1/2 right-7 cursor-pointer'
+                            >
+                                {isVisible ? <FaEye size={18} /> : <FaEyeSlash size={18} />}
+                                </button>
+                        </div>
 
                         <p className='font-semibold text-red-500'>{errorMessage}</p>
 

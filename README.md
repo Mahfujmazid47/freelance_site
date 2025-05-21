@@ -8,5 +8,5 @@ A platform that helps individuals find freelancers for small tasks and freelance
 - npm install tailwindcss@latest @tailwindcss/vite@latest daisyui@latest
 - npm install firebase
 - npm install sweetalert2
-- 
+- npm install react-icons --save
 

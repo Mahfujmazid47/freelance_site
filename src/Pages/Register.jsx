@@ -2,10 +2,12 @@ import React, { useContext, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../Provider/AuthProvider';
 import Swal from 'sweetalert2';
+import { FaEye, FaEyeSlash } from 'react-icons/fa';
 
 const Register = () => {
     const { createUser, updateUserProfile, setUser } = useContext(AuthContext);
     const [errorMessage, setErrorMessage] = useState('');
+    const [isVisible, setIsVisible] = useState();
     const navigate = useNavigate();
 
     const handleSubmit = e => {
@@ -16,15 +18,15 @@ const Register = () => {
         // console.log(email, password, restInfo);
         setErrorMessage('');
 
-        if(password.length < 6){
+        if (password.length < 6) {
             setErrorMessage("Password must be at least 6 characters");
             return
         }
-        else if(!/[A-Z]/.test(password)){
+        else if (!/[A-Z]/.test(password)) {
             setErrorMessage("Password must contain at least one uppercase letter");
             return
         }
-        else if(!/[a-z]/.test(password)){
+        else if (!/[a-z]/.test(password)) {
             setErrorMessage("Password must contain at least one Lowercase letter");
             return
         }
@@ -57,7 +59,11 @@ const Register = () => {
             })
 
 
-    }
+    };
+
+    const handleIsVisible =() =>{
+        setIsVisible(!isVisible);
+    };
 
     return (
         <div className='flex justify-center items-center py-96 h-screen'>
@@ -79,8 +85,18 @@ const Register = () => {
                         <input type="email" name='email' className="input mb-4" placeholder="Email" required />
 
                         {/* Password  */}
-                        <label className="label">Password</label>
-                        <input type="password" name='password' className="input " placeholder="Password" required />
+                        <div className='relative'>
+                            <label className="label">Password</label>
+                            <input type={isVisible ? "text" : "password"} name='password' className="input " placeholder="Password" required />
+
+                            <button 
+                            type='button'
+                            className='absolute top-1/2 right-7 cursor-pointer' 
+                            onClick={handleIsVisible}
+                            >
+                                {isVisible ? <FaEyeSlash size={18} /> : <FaEye size={18} />}
+                                </button>
+                        </div>
 
                         <p className='font-semibold text-red-500'>{errorMessage}</p>
 
