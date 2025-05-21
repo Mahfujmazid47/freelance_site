@@ -1,25 +1,36 @@
 import React, { useContext } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../Provider/AuthProvider';
 
 const Register = () => {
-    const {createUser} = useContext(AuthContext);
+    const { createUser, updateUserProfile, setUser } = useContext(AuthContext);
+    const navigate = useNavigate();
 
     const handleSubmit = e => {
         e.preventDefault();
         const form = e.target;
         const formData = new FormData(form);
-        const {email, password, ...restInfo} = Object.fromEntries(formData.entries());
-        console.log(email, password, restInfo);
+        const { email, password, name, photo } = Object.fromEntries(formData.entries());
+        // console.log(email, password, restInfo);
 
         createUser(email, password)
-        .then(result =>{
-            const user = result.user;
-            console.log(user);
-        })
-        .catch(error => {
-            console.log(error);
-        })
+            .then(result => {
+                const user = result.user;
+                // console.log(user);
+
+                updateUserProfile({ displayName: name, photoURL: photo })
+                    .then(() => {
+                        setUser({ ...user, displayName: name, photoURL: photo });
+                        navigate('/');
+                    })
+                    .catch(error =>{
+                        console.log(error);
+                        setUser(user);
+                    })
+            })
+            .catch(error => {
+                console.log(error);
+            })
 
 
     }
