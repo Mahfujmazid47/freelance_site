@@ -92,7 +92,7 @@ const Navbar = () => {
                         <>
                             <div className="dropdown dropdown-hover dropdown-end cursor-pointer">
 
-                                <div className=''>
+                                <div className='p-1'>
                                     <img className='w-10 rounded-full' src={user.photoURL} alt="" />
                                 </div>
                                 <ul tabIndex={0} className="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
