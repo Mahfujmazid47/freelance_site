@@ -4,8 +4,9 @@ import { MdDelete, MdModeEdit } from 'react-icons/md';
 import { Link } from 'react-router';
 import Swal from 'sweetalert2';
 
-const PostedTaskCard = ({ task, index }) => {
+const PostedTaskCard = ({ task, index, setMyTask, myTask }) => {
 
+console.log(myTask);
     
 
     const handleDelete = (id) => {
@@ -37,6 +38,9 @@ const PostedTaskCard = ({ task, index }) => {
                                 text: "Task has been deleted.",
                                 icon: "success"
                             });
+
+                            const remainingTask = myTask.filter(task => task._id !== id);
+                            setMyTask(remainingTask);
 
                         }
                     })

@@ -11,6 +11,7 @@ import ContactDetails from "../Component/ContactDetails";
 import Terms from "../Component/Terms";
 import PrivateRoute from "../Provider/PrivateRoute";
 import TaskDetails from "../Pages/TaskDetails";
+import PostedTaskCard from "../Component/PostedTaskCard";
 
 const router = createBrowserRouter([
     {
@@ -66,6 +67,11 @@ const router = createBrowserRouter([
                 element: <PrivateRoute>
                     <TaskDetails></TaskDetails>
                 </PrivateRoute>
+            },
+            {
+                path: "/postedTasksCard",
+                loader: () => fetch(`http://localhost:3000/tasks`),
+                Component: PostedTaskCard
             },
 
         ]

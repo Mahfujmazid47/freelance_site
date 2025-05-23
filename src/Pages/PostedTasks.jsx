@@ -63,6 +63,8 @@ const MyPostedTasks = () => {
                                     key={task._id}
                                     task={task}
                                     index={index}
+                                    setMyTask={setMyTask}
+                                    myTask={myTask}
                                 ></PostedTaskCard>)
                             }
 
