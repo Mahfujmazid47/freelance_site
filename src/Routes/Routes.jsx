@@ -6,7 +6,7 @@ import Login from "../Pages/Login";
 import Register from "../Pages/Register";
 import BrowseTasks from "../Pages/BrowseTasks";
 import AddTask from "../Pages/AddTask";
-import PostedTasks from "../Pages/PostedTasks";
+import MyPostedTasks from "../Pages/PostedTasks";
 import ContactDetails from "../Component/ContactDetails";
 import Terms from "../Component/Terms";
 import PrivateRoute from "../Provider/PrivateRoute";
@@ -19,6 +19,7 @@ const router = createBrowserRouter([
         children: [
             {
                 index: true,
+                loader: () => fetch(`http://localhost:3000/tasks`),
                 Component: Home,
             },
             {
@@ -41,9 +42,10 @@ const router = createBrowserRouter([
                 </PrivateRoute>
             },
             {
-                path: "/postedTasks",
+                path: "/myPostedTasks",
+                loader: () => fetch('http://localhost:3000/tasks'),
                 element: <PrivateRoute>
-                    <PostedTasks />
+                    <MyPostedTasks />
                 </PrivateRoute>
             },
             {
@@ -56,11 +58,11 @@ const router = createBrowserRouter([
             },
             {
                 path: "/postedTasks",
-                Component: PostedTasks
+                Component: MyPostedTasks
             },
             {
                 path: "/taskDetails/:id",
-                loader: (params) => fetch(`http://localhost:3000/tasks/${params.id}`),
+                loader: () => fetch(`http://localhost:3000/tasks`),
                 element: <PrivateRoute>
                     <TaskDetails></TaskDetails>
                 </PrivateRoute>

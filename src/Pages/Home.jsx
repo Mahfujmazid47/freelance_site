@@ -3,8 +3,12 @@ import Slider from '../Component/Slider';
 import FeaturedTasks from '../Component/FeaturedTasks';
 import Step from '../Component/Step';
 import Stats from '../Component/Stats';
+import { useLoaderData } from 'react-router';
 
 const Home = () => {
+    const tasks = useLoaderData();
+    const sortedTasks = tasks.sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
+    const featuredTasks = sortedTasks.slice(0,6);
     return (
         <div>
 
@@ -14,8 +18,18 @@ const Home = () => {
             </div>
 
             {/* Featured Tasks Section */}
-            <section>
-                <FeaturedTasks></FeaturedTasks>
+            <section className='max-w-7xl mx-auto'>
+                <div>
+                    <h1 className='text-center text-3xl md:text-4xl lg:text-5xl font-bold md:mb-12 mb-5'>Featured   <span className='text-red-400'>Tasks</span></h1>
+                </div>
+                <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5'>
+                    {
+                        featuredTasks.map(task => <FeaturedTasks
+                            key={task._id}
+                            task={task}
+                        ></FeaturedTasks>)
+                    }
+                </div>
             </section>
 
             {/* steps section */}

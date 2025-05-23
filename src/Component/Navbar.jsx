@@ -37,7 +37,7 @@ const Navbar = () => {
 
         <NavLink className='p-2 hover:text-red-400 hover:bg-white md:px-4 transition-all hover:font-semibold  hover:rounded hover:duration-300 hover:ease-in-out hover:transform hover:scale-105 active:scale-95 hover:shadow-lg' to="/addTask">Add Task</NavLink>
 
-        <NavLink className='p-2 hover:text-red-400 hover:bg-white md:px-4 transition-all hover:font-semibold hover:rounded hover:duration-300 hover:ease-in-out hover:transform hover:scale-105 active:scale-95 hover:shadow-lg' to="/postedTasks">My Posted Tasks</NavLink>
+        <NavLink className='p-2 hover:text-red-400 hover:bg-white md:px-4 transition-all hover:font-semibold hover:rounded hover:duration-300 hover:ease-in-out hover:transform hover:scale-105 active:scale-95 hover:shadow-lg' to="/myPostedTasks">My Posted Tasks</NavLink>
     </>
 
     return (

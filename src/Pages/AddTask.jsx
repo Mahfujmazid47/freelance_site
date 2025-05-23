@@ -47,7 +47,7 @@ const AddTask = () => {
 
             <h1 className='text-center text-3xl md:text-4xl lg:text-5xl font-bold md:mb-7 mb-5'>Add   <span className='text-red-400'>Tasks</span></h1>
 
-            <form onSubmit={handleAddTask} className='bg-base-200 p-10 rounded-lg'>
+            <form onSubmit={handleAddTask} className='bg-base-200 p-3 md:p-10 rounded-lg'>
 
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-3'>
                     {/* fieldset - 1 */}
@@ -106,7 +106,7 @@ const AddTask = () => {
                 <fieldset className="fieldset w-full bg-base-200 rounded-box p-4 pb-7">
 
                     <label className="label">Description</label>
-                    <input type="text" name='description' className="input w-full" placeholder="Enter Description about what needs to be done" />
+                    <input type="text" name='description' className="input w-full" placeholder="Enter Description about Task" />
                 </fieldset>
 
 
