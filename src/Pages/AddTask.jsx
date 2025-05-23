@@ -63,8 +63,8 @@ const AddTask = () => {
                         <input type="text" name='quantity' className="input w-full" placeholder="Enter Quantity Name" /> */}
 
                         <label className="label">Category</label>
-                        <select defaultValue="Pick a color" className="select w-full" name='category'>
-                            <option disabled={true}>Pick a Category</option>
+                        <select defaultValue="Pick a color" className="select w-full" name='category' >
+                            <option>Pick a Category</option>
                             <option> Web Development</option>
                             <option>Design</option>
                             <option>Writing</option>
