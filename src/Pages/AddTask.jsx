@@ -40,7 +40,7 @@ const AddTask = () => {
                         showConfirmButton: false,
                         timer: 2000
                     });
-                    console.log('Task Added Successfully', data);
+                    // console.log('Task Added Successfully', data);
                     form.reset();
                 }
             })

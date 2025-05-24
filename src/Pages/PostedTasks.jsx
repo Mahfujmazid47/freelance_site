@@ -38,7 +38,7 @@ const MyPostedTasks = () => {
         )
     }
 
-    console.log(myTask)
+    // console.log(myTask)
 
     return (
         <div className='max-w-7xl mx-auto lg:py-20 md:py-14 py-10'>

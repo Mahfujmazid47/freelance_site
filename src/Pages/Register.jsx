@@ -70,7 +70,7 @@ const Register = () => {
         googleLogin()
             .then(result => {
                 const user = result.user;
-                console.log(user)
+                // console.log(user)
                 setUser(user);
                 navigate('/');
                 Swal.fire({

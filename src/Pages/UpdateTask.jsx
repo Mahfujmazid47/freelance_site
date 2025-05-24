@@ -15,7 +15,7 @@ const UpdateTask = () => {
         const form = e.target;
         const formData = new FormData(form);
         const updatedTask = Object.fromEntries(formData.entries());
-        console.log(updatedTask);
+        // console.log(updatedTask);
 
         // send Updated Task to DB
         fetch(`https://b11a10-freelance-server-side.vercel.app/tasks/${_id}`, {
@@ -36,7 +36,7 @@ const UpdateTask = () => {
                         showConfirmButton: false,
                         timer: 2000
                     });
-                    console.log("after Update", data);
+                    // console.log("after Update", data);
                 }
             })
     }

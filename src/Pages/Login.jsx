@@ -58,7 +58,7 @@ const Login = () => {
                     timer: 1500
                 });
                 setUser(user);
-                console.log(user)
+                // console.log(user)
             })
             .catch(error => {
                 console.log(error.code);

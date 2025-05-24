@@ -6,11 +6,11 @@ import Swal from 'sweetalert2';
 
 const PostedTaskCard = ({ task, index, setMyTask, myTask }) => {
 
-console.log(myTask);
+// console.log(myTask);
     
 
     const handleDelete = (id) => {
-        console.log(id);
+        // console.log(id);
 
         Swal.fire({
             title: "Are you sure?",
@@ -30,7 +30,7 @@ console.log(myTask);
                 })
                     .then(res => res.json())
                     .then(data => {
-                        console.log('after delete', data)
+                        // console.log('after delete', data)
                         if (data.deletedCount) {
 
                             Swal.fire({

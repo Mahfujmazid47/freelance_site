@@ -8,7 +8,7 @@ const TaskDetails = () => {
 
     const taskDetails = useLoaderData();
     const [bid, setBid] = useState(taskDetails.bidCount);
-    console.log(bid);
+    // console.log(bid);
 
     const handleBidCount = () => {
         setBid(prevBid => {
@@ -34,7 +34,7 @@ const TaskDetails = () => {
                             showConfirmButton: false,
                             timer: 1500
                         });
-                        console.log('after update bid', data);
+                        // console.log('after update bid', data);
                     }
                 })
             return updatedBid;
