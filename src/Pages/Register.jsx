@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../Provider/AuthProvider';
 import Swal from 'sweetalert2';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
+import { Fade } from 'react-awesome-reveal';
 
 const Register = () => {
     const { createUser, updateUserProfile, setUser, googleLogin } = useContext(AuthContext);

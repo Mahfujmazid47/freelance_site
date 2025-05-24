@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../Provider/AuthProvider';
 import Swal from 'sweetalert2';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
+import { Fade } from 'react-awesome-reveal';
 
 const Login = () => {
     const { logIn, setUser, googleLogin } = useContext(AuthContext);
@@ -74,12 +75,12 @@ const Login = () => {
 
                             {/* Email  */}
                             <label className="label">Email</label>
-                            <input type="email" name='email' className="input mb-4" placeholder="Email" />
+                            <input type="email" name='email' className="input mb-4" placeholder="Email" required />
 
                             <div className='relative'>
                                 {/* Password  */}
                                 <label className="label">Password</label>
-                                <input type={isVisible ? "text" : "password"} name='password' className="input" placeholder="Password" />
+                                <input type={isVisible ? "text" : "password"} name='password' className="input" placeholder="Password" required />
 
                                 <button onClick={handleIsVisible}
                                     type='button'

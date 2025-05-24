@@ -11,7 +11,11 @@ const AddTask = () => {
         const form = e.target;
         const formData = new FormData(form);
         const newTask = Object.fromEntries(formData.entries());
-        console.log(newTask)
+        const newTaskWithBid = {
+            ...newTask,
+            bidCount: 0,
+        }
+        console.log(newTaskWithBid)
 
         // form.reset();
         // const category = form.category.value;
@@ -23,7 +27,7 @@ const AddTask = () => {
             headers: {
                 'content-type': 'application/json'
             },
-            body: JSON.stringify(newTask)
+            body: JSON.stringify(newTaskWithBid)
         })
             .then(res => res.json())
             .then(data => {

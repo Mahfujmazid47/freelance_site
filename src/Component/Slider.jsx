@@ -6,7 +6,7 @@ const Slider = () => {
         <div className="carousel w-full max-h-screen mb-24">
 
             <div id="slide1" className="carousel-item relative w-full">
-                <div className='lg:p-26 md:p-14 py-8 space-y-5 md:space-y-0 md:flex justify-center items-center rounded-xl bg-red-300'>
+                <div className='lg:p-26 md:p-14 py-8 space-y-5 md:space-y-0 md:flex justify-center items-center rounded-b-xl bg-red-300'>
                     <div>
                         <Fade direction='left' triggerOnce={true}>
                             <h1 className='text-center md:text-left text-3xl md:text-4xl font-bold lg:text-5xl mb-2'>Free<span className='text-red-500'>lancify</span></h1>
@@ -26,7 +26,7 @@ const Slider = () => {
             </div>
 
             <div id="slide2" className="carousel-item relative w-full">
-                <div className='lg:p-26 md:p-14 py-8 space-y-5 md:space-y-0 md:flex justify-center items-center rounded-xl bg-sky-300'>
+                <div className='lg:p-26 md:p-14 py-8 space-y-5 md:space-y-0 md:flex justify-center items-center rounded-b-xl bg-sky-300'>
                     <div>
                         <h1 className='text-center md:text-left text-3xl md:text-4xl font-bold lg:text-5xl mb-2'>Web <span className='text-sky-500'>Development</span></h1>
                         <p className='text-base-400 text-sm text-center md:text-left md:text-base mb-8 md:mb-0'>Crafting digital experiences, web development builds interactive sites and applications for the modern internet user.</p>
@@ -42,7 +42,7 @@ const Slider = () => {
             </div>
 
             <div id="slide3" className="carousel-item relative w-full">
-                <div className='lg:p-26 md:p-14 py-8 space-y-5 md:space-y-0 md:flex justify-center items-center rounded-xl bg-green-300'>
+                <div className='lg:p-26 md:p-14 py-8 space-y-5 md:space-y-0 md:flex justify-center items-center rounded-b-xl bg-green-300'>
                     <div>
                         <h1 className='text-center md:text-left text-3xl md:text-4xl font-bold lg:text-5xl mb-2'>UI/UX <span className='text-green-500'>Design</span></h1>
                         <p className='text-base-400 text-sm text-center md:text-left md:text-base mb-8 md:mb-0'>UI/UX design crafts intuitive and visually appealing digital interfaces, enhancing user satisfaction and achieving business goals effectively.</p>
@@ -58,7 +58,7 @@ const Slider = () => {
             </div>
 
             <div id="slide4" className="carousel-item relative w-full">
-                <div className='lg:p-26 md:p-14 py-8 space-y-5 md:space-y-0 md:flex justify-center items-center rounded-xl bg-purple-300'>
+                <div className='lg:p-26 md:p-14 py-8 space-y-5 md:space-y-0 md:flex justify-center items-center rounded-b-xl bg-purple-300'>
                     <div>
                         <h1 className='text-center md:text-left text-3xl md:text-4xl font-bold lg:text-5xl mb-2'>Digital <span className='text-purple-500'>Marketing</span></h1>
                         <p className='text-base-400 text-sm text-center md:text-left md:text-base mb-8 md:mb-0'>Digital marketing strategically promotes products and services online, leveraging various channels to reach and engage target audiences effectively.</p>

@@ -13,6 +13,7 @@ import PrivateRoute from "../Provider/PrivateRoute";
 import TaskDetails from "../Pages/TaskDetails";
 import PostedTaskCard from "../Component/PostedTaskCard";
 import UpdateTask from "../Pages/UpdateTask";
+import Loading from "../Component/Loading";
 
 const router = createBrowserRouter([
     {
@@ -21,8 +22,9 @@ const router = createBrowserRouter([
         children: [
             {
                 index: true,
-                loader: () => fetch(`http://localhost:3000/tasks`),
+                loader: () => fetch(`http://localhost:3000/featuredTasks`),
                 Component: Home,
+                hydrateFallbackElement: <Loading></Loading>,
             },
             {
                 path: "/login",
@@ -35,7 +37,8 @@ const router = createBrowserRouter([
             {
                 path: "/browseTasks",
                 loader: () => fetch('http://localhost:3000/tasks'),
-                Component: BrowseTasks
+                Component: BrowseTasks,
+                hydrateFallbackElement: <Loading></Loading>,
             },
             {
                 path: "/addTask",
@@ -46,6 +49,7 @@ const router = createBrowserRouter([
             {
                 path: "/myPostedTasks",
                 loader: () => fetch('http://localhost:3000/tasks'),
+                hydrateFallbackElement: <Loading></Loading>,
                 element: <PrivateRoute>
                     <MyPostedTasks />
                 </PrivateRoute>
@@ -65,6 +69,7 @@ const router = createBrowserRouter([
             {
                 path: "/taskDetails/:id",
                 loader: ({ params }) => fetch(`http://localhost:3000/tasks/${params.id}`),
+                hydrateFallbackElement: <Loading></Loading>,
                 element: (
                     <PrivateRoute>
                         <TaskDetails />
@@ -74,11 +79,13 @@ const router = createBrowserRouter([
             {
                 path: "/postedTasksCard",
                 loader: () => fetch(`http://localhost:3000/tasks`),
+                hydrateFallbackElement: <Loading></Loading>,
                 Component: PostedTaskCard
             },
             {
                 path: "/updateTask/:id",
                 loader: ({ params }) => fetch(`http://localhost:3000/tasks/${params.id}`),
+                hydrateFallbackElement: <Loading></Loading>,
                 element: (
                     <PrivateRoute>
                         <UpdateTask></UpdateTask>

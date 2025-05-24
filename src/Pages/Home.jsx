@@ -9,7 +9,7 @@ import { Fade } from 'react-awesome-reveal';
 const Home = () => {
     const tasks = useLoaderData();
     const sortedTasks = tasks.sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
-    const featuredTasks = sortedTasks.slice(0,6);
+    // const featuredTasks = sortedTasks.slice(0,6);
     return (
         <div>
 
@@ -27,7 +27,7 @@ const Home = () => {
                 </div>
                 <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5'>
                     {
-                        featuredTasks.map(task => <FeaturedTasks
+                        sortedTasks.map(task => <FeaturedTasks
                             key={task._id}
                             task={task}
                         ></FeaturedTasks>)
