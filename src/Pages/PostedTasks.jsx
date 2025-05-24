@@ -40,12 +40,12 @@ const MyPostedTasks = () => {
         <div className='max-w-7xl mx-auto lg:py-20 md:py-14 py-10'>
             <div className="overflow-x-auto">
                 <div>
-                    <Fade direction='up' triggerOnce={true}>
+                    <Fade direction='left' triggerOnce={true}>
                         <h1 className='text-center text-3xl md:text-4xl lg:text-5xl font-bold md:mb-12 mb-5'>My Posted   <span className='text-red-400'>Tasks</span></h1>
                     </Fade>
                 </div>
 
-                
+                <Fade direction='right' triggerOnce={true}>
                     <div className="overflow-x-auto border-r border-l border-b border-base-300 shadow-sm">
                         <table className="table w-full min-w-[800px]">
                             {/* head */}
@@ -76,7 +76,7 @@ const MyPostedTasks = () => {
 
                         </table>
                     </div>
-                
+                </Fade>
             </div>
         </div>
     );
