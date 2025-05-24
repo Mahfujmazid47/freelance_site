@@ -25,7 +25,7 @@ console.log(myTask);
 
 
                 // starting deleting a task 
-                fetch(`http://localhost:3000/tasks/${task._id}`, {
+                fetch(`https://b11a10-freelance-server-side.vercel.app/tasks/${task._id}`, {
                     method: "DELETE"
                 })
                     .then(res => res.json())
@@ -75,9 +75,9 @@ console.log(myTask);
 
 
                 <div className="join">
-                    <Link to={`/coffee/${task._id}`}>
-                        <button className="btn rounded-sm join-item text-white bg-[#D2B48C] md:px-4 transition-all hover:font-semibold hover:rounded hover:duration-300 hover:ease-in-out hover:transform hover:scale-105 active:scale-95 hover:shadow-lg">Bids:1</button>
-                    </Link>
+                    
+                        <button className="btn rounded-sm join-item text-white bg-sky-400 md:px-4 transition-all hover:font-semibold hover:rounded hover:duration-300 hover:ease-in-out hover:transform hover:scale-105 active:scale-95 hover:shadow-lg">Bids: {task.bidCount}</button>
+                    
                     <Link to={`/updateTask/${task._id}`}>
                         <button className="btn rounded-sm join-item text-white bg-black md:px-4 transition-all hover:font-semibold hover:rounded hover:duration-300 hover:ease-in-out hover:transform hover:scale-105 active:scale-95 hover:shadow-lg">Update</button>
                     </Link>

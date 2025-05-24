@@ -18,7 +18,7 @@ const UpdateTask = () => {
         console.log(updatedTask);
 
         // send Updated Task to DB
-        fetch(`http://localhost:3000/tasks/${_id}`, {
+        fetch(`https://b11a10-freelance-server-side.vercel.app/tasks/${_id}`, {
             method: "PUT",
             headers: {
                 'content-type': 'application/json'

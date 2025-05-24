@@ -16,7 +16,7 @@ const TaskDetails = () => {
 
 
             // send bid to DB 
-            fetch(`http://localhost:3000/tasks/${taskDetails._id}`, {
+            fetch(`https://b11a10-freelance-server-side.vercel.app/tasks/${taskDetails._id}`, {
                 method: "PATCH",
                 headers: {
                     'content-type': 'application/json'

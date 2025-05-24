@@ -22,7 +22,7 @@ const router = createBrowserRouter([
         children: [
             {
                 index: true,
-                loader: () => fetch(`http://localhost:3000/featuredTasks`),
+                loader: () => fetch(`https://b11a10-freelance-server-side.vercel.app/featuredTasks`),
                 Component: Home,
                 hydrateFallbackElement: <Loading></Loading>,
             },
@@ -36,7 +36,7 @@ const router = createBrowserRouter([
             },
             {
                 path: "/browseTasks",
-                loader: () => fetch('http://localhost:3000/tasks'),
+                loader: () => fetch('https://b11a10-freelance-server-side.vercel.app/tasks'),
                 Component: BrowseTasks,
                 hydrateFallbackElement: <Loading></Loading>,
             },
@@ -48,7 +48,7 @@ const router = createBrowserRouter([
             },
             {
                 path: "/myPostedTasks",
-                loader: () => fetch('http://localhost:3000/tasks'),
+                loader: () => fetch('https://b11a10-freelance-server-side.vercel.app/tasks'),
                 hydrateFallbackElement: <Loading></Loading>,
                 element: <PrivateRoute>
                     <MyPostedTasks />
@@ -68,7 +68,7 @@ const router = createBrowserRouter([
             },
             {
                 path: "/taskDetails/:id",
-                loader: ({ params }) => fetch(`http://localhost:3000/tasks/${params.id}`),
+                loader: ({ params }) => fetch(`https://b11a10-freelance-server-side.vercel.app/tasks/${params.id}`),
                 hydrateFallbackElement: <Loading></Loading>,
                 element: (
                     <PrivateRoute>
@@ -78,13 +78,13 @@ const router = createBrowserRouter([
             },
             {
                 path: "/postedTasksCard",
-                loader: () => fetch(`http://localhost:3000/tasks`),
+                loader: () => fetch(`https://b11a10-freelance-server-side.vercel.app/tasks`),
                 hydrateFallbackElement: <Loading></Loading>,
                 Component: PostedTaskCard
             },
             {
                 path: "/updateTask/:id",
-                loader: ({ params }) => fetch(`http://localhost:3000/tasks/${params.id}`),
+                loader: ({ params }) => fetch(`https://b11a10-freelance-server-side.vercel.app/tasks/${params.id}`),
                 hydrateFallbackElement: <Loading></Loading>,
                 element: (
                     <PrivateRoute>

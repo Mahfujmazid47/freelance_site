@@ -22,7 +22,7 @@ const AddTask = () => {
         // console.log(category) 
 
         // send task data to the db 
-        fetch('http://localhost:3000/tasks', {
+        fetch('https://b11a10-freelance-server-side.vercel.app/tasks', {
             method: 'POST',
             headers: {
                 'content-type': 'application/json'
