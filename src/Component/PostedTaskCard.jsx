@@ -78,7 +78,7 @@ console.log(myTask);
                     <Link to={`/coffee/${task._id}`}>
                         <button className="btn rounded-sm join-item text-white bg-[#D2B48C] md:px-4 transition-all hover:font-semibold hover:rounded hover:duration-300 hover:ease-in-out hover:transform hover:scale-105 active:scale-95 hover:shadow-lg">Bids:1</button>
                     </Link>
-                    <Link to={`/UpdateCoffee/${task._id}`}>
+                    <Link to={`/updateTask/${task._id}`}>
                         <button className="btn rounded-sm join-item text-white bg-black md:px-4 transition-all hover:font-semibold hover:rounded hover:duration-300 hover:ease-in-out hover:transform hover:scale-105 active:scale-95 hover:shadow-lg">Update</button>
                     </Link>
                     <button onClick={() => handleDelete(task._id)} className="btn rounded-sm join-item text-white bg-red-400 md:px-4 transition-all hover:font-semibold hover:rounded hover:duration-300 hover:ease-in-out hover:transform hover:scale-105 active:scale-95 hover:shadow-lg">Delete</button>

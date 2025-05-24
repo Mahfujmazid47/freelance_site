@@ -18,7 +18,7 @@ const Home = () => {
             </div>
 
             {/* Featured Tasks Section */}
-            <section className='max-w-7xl mx-auto'>
+            <section className='max-w-7xl mx-auto lg:pt-30'>
                 <div>
                     <h1 className='text-center text-3xl md:text-4xl lg:text-5xl font-bold md:mb-12 mb-5'>Featured   <span className='text-red-400'>Tasks</span></h1>
                 </div>

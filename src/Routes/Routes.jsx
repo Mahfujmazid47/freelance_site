@@ -12,6 +12,7 @@ import Terms from "../Component/Terms";
 import PrivateRoute from "../Provider/PrivateRoute";
 import TaskDetails from "../Pages/TaskDetails";
 import PostedTaskCard from "../Component/PostedTaskCard";
+import UpdateTask from "../Pages/UpdateTask";
 
 const router = createBrowserRouter([
     {
@@ -63,15 +64,26 @@ const router = createBrowserRouter([
             },
             {
                 path: "/taskDetails/:id",
-                loader: () => fetch(`http://localhost:3000/tasks`),
-                element: <PrivateRoute>
-                    <TaskDetails></TaskDetails>
-                </PrivateRoute>
+                loader: ({ params }) => fetch(`http://localhost:3000/tasks/${params.id}`),
+                element: (
+                    <PrivateRoute>
+                        <TaskDetails />
+                    </PrivateRoute>
+                )
             },
             {
                 path: "/postedTasksCard",
                 loader: () => fetch(`http://localhost:3000/tasks`),
                 Component: PostedTaskCard
+            },
+            {
+                path: "/updateTask/:id",
+                loader: ({ params }) => fetch(`http://localhost:3000/tasks/${params.id}`),
+                element: (
+                    <PrivateRoute>
+                        <UpdateTask></UpdateTask>
+                    </PrivateRoute>
+                )
             },
 
         ]

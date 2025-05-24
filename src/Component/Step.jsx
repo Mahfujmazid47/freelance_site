@@ -2,8 +2,8 @@ import React from 'react';
 
 const Step = () => {
     return (
-        <div>
-            <div className="px-4 py-16 mx-auto sm:max-w-xl md:max-w-full lg:max-w-screen-xl md:px-8 lg:py-20">
+        <div className=' py-24 md:py-36'>
+            <div className="px-4 mx-auto sm:max-w-xl md:max-w-full lg:max-w-screen-xl md:px-8 lg:py-20">
 
                 <div>
                     <h1 className='text-center text-3xl md:text-4xl lg:text-5xl font-bold md:mb-12 mb-10'>Steps to <span className='text-red-400'>Follow</span></h1>

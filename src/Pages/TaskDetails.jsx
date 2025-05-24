@@ -1,18 +1,18 @@
-import React, { useEffect, useState } from 'react';
-import { useLoaderData, useParams } from 'react-router';
+import React from 'react';
+import { useLoaderData } from 'react-router';
 import Loading from '../Component/Loading';
 
 const TaskDetails = () => {
 
-    const [taskDetails, setTaskDetails] = useState(null);
-    const { id } = useParams();
-    const tasks = useLoaderData();
-    // console.log(id, tasks);
+    // const [taskDetails, setTaskDetails] = useState(null);
+    // const { id } = useParams();
+    const taskDetails = useLoaderData();
+    console.log(taskDetails);
 
-    useEffect(() => {
-        const clickedTask = tasks.find(task => task._id == id);
-        setTaskDetails(clickedTask);
-    }, [id, tasks]);
+    // useEffect(() => {
+    //     const clickedTask = tasks.find(task => task._id == id);
+    //     setTaskDetails(clickedTask);
+    // }, [id, tasks]);
 
     if (!taskDetails) {
         return <Loading></Loading>
