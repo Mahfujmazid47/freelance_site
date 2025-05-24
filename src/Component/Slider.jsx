@@ -1,4 +1,5 @@
 import React from 'react';
+import { Fade } from 'react-awesome-reveal';
 
 const Slider = () => {
     return (
@@ -7,12 +8,16 @@ const Slider = () => {
             <div id="slide1" className="carousel-item relative w-full">
                 <div className='lg:p-26 md:p-14 py-8 space-y-5 md:space-y-0 md:flex justify-center items-center rounded-xl bg-red-300'>
                     <div>
-                        <h1 className='text-center md:text-left text-3xl md:text-4xl font-bold lg:text-5xl mb-2'>Free<span className='text-red-500'>lancify</span></h1>
+                        <Fade direction='left' triggerOnce={true}>
+                            <h1 className='text-center md:text-left text-3xl md:text-4xl font-bold lg:text-5xl mb-2'>Free<span className='text-red-500'>lancify</span></h1>
                         <p className='text-base-400 text-sm text-center md:text-left md:text-base mb-8 md:mb-0'>Connect with top talent, find the perfect skills, and bring your projects to life seamlessly with Freelancify.</p>
+                        </Fade>
                     </div>
-                    <div>
-                        <img className='w-9/12 mx-auto rounded-xl' src="https://img.freepik.com/free-vector/telework-concept-illustration_114360-5624.jpg?ga=GA1.1.1819153903.1738087789&semt=ais_hybrid&w=740" alt="" />
-                    </div>
+                    <Fade direction='right' triggerOnce={true}>
+                        <div>
+                            <img className='w-9/12 mx-auto rounded-xl' src="https://img.freepik.com/free-vector/telework-concept-illustration_114360-5624.jpg?ga=GA1.1.1819153903.1738087789&semt=ais_hybrid&w=740" alt="" />
+                        </div>
+                    </Fade>
                 </div>
                 <div className="absolute left-5 right-5 top-1/2 flex -translate-y-1/2 transform justify-between">
                     <a href="#slide4" className="btn btn-circle">❮</a>

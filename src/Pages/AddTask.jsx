@@ -1,6 +1,7 @@
 import React, { useContext } from 'react';
 import { AuthContext } from '../Provider/AuthProvider';
 import Swal from 'sweetalert2';
+import { Fade } from 'react-awesome-reveal';
 
 const AddTask = () => {
     const { user } = useContext(AuthContext);
@@ -45,9 +46,12 @@ const AddTask = () => {
     return (
         <div className='max-w-7xl mx-auto py-20 lg:py-28 h-fit'>
 
-            <h1 className='text-center text-3xl md:text-4xl lg:text-5xl font-bold md:mb-7 mb-5'>Add   <span className='text-red-400'>Tasks</span></h1>
+            <Fade direction='down' triggerOnce={true}>
+                <h1 className='text-center text-3xl md:text-4xl lg:text-5xl font-bold md:mb-7 mb-5'>Add   <span className='text-red-400'>Tasks</span></h1>
+            </Fade>
 
-            <form onSubmit={handleAddTask} className='bg-base-200 p-3 md:p-10 rounded-lg'>
+            <Fade direction='up' triggerOnce={true}>
+                <form onSubmit={handleAddTask} className='bg-base-200 p-3 md:p-10 rounded-lg'>
 
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-3'>
                     {/* fieldset - 1 */}
@@ -114,6 +118,7 @@ const AddTask = () => {
                     <input className='btn w-full bg-red-400 text-white md:px-4 transition-all hover:font-semibold hover:rounded hover:duration-300 hover:ease-in-out hover:transform hover:scale-105 active:scale-95 hover:shadow-lg text-lg' type="submit" value="Add Task" />
                 </div>
             </form>
+            </Fade>
         </div>
     );
 };

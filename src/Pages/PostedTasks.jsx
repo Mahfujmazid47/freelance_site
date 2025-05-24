@@ -3,6 +3,7 @@ import { Link, useLoaderData } from 'react-router';
 import { AuthContext } from '../Provider/AuthProvider';
 import Loading from '../Component/Loading';
 import PostedTaskCard from '../Component/PostedTaskCard';
+import { Fade } from 'react-awesome-reveal';
 
 const MyPostedTasks = () => {
     const { user } = useContext(AuthContext)
@@ -39,39 +40,43 @@ const MyPostedTasks = () => {
         <div className='max-w-7xl mx-auto lg:py-20 md:py-14 py-10'>
             <div className="overflow-x-auto">
                 <div>
-                    <h1 className='text-center text-3xl md:text-4xl lg:text-5xl font-bold md:mb-12 mb-5'>My Posted   <span className='text-red-400'>Tasks</span></h1>
+                    <Fade direction='up' triggerOnce={true}>
+                        <h1 className='text-center text-3xl md:text-4xl lg:text-5xl font-bold md:mb-12 mb-5'>My Posted   <span className='text-red-400'>Tasks</span></h1>
+                    </Fade>
                 </div>
 
-                <div className="overflow-x-auto border-r border-l border-b border-base-300 shadow-sm">
-                    <table className="table w-full min-w-[800px]">
-                        {/* head */}
-                        <thead>
-                            <tr>
-                                <th>
+                
+                    <div className="overflow-x-auto border-r border-l border-b border-base-300 shadow-sm">
+                        <table className="table w-full min-w-[800px]">
+                            {/* head */}
+                            <thead>
+                                <tr>
+                                    <th>
 
-                                </th>
-                                <th>Title</th>
-                                <th>budget</th>
-                                <th>Deadline</th>
-                                <th>Email</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {/* row 1 */}
-                            {
-                                myTask.map((task, index) => <PostedTaskCard
-                                    key={task._id}
-                                    task={task}
-                                    index={index}
-                                    setMyTask={setMyTask}
-                                    myTask={myTask}
-                                ></PostedTaskCard>)
-                            }
+                                    </th>
+                                    <th>Title</th>
+                                    <th>budget</th>
+                                    <th>Deadline</th>
+                                    <th>Email</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {/* row 1 */}
+                                {
+                                    myTask.map((task, index) => <PostedTaskCard
+                                        key={task._id}
+                                        task={task}
+                                        index={index}
+                                        setMyTask={setMyTask}
+                                        myTask={myTask}
+                                    ></PostedTaskCard>)
+                                }
 
-                        </tbody>
+                            </tbody>
 
-                    </table>
-                </div>
+                        </table>
+                    </div>
+                
             </div>
         </div>
     );

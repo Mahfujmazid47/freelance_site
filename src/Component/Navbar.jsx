@@ -2,6 +2,7 @@ import React, { useContext } from 'react';
 import { Link, NavLink } from 'react-router';
 import { AuthContext } from '../Provider/AuthProvider';
 import Swal from 'sweetalert2';
+import { Fade } from 'react-awesome-reveal';
 
 const Navbar = () => {
 
@@ -53,7 +54,9 @@ const Navbar = () => {
                         {links}
                     </ul>
                 </div>
-                <Link to="/" className="text-xl md:text-2xl font-bold text-red-400  ">Freelancify</Link>
+                <Fade direction='left' triggerOnce={true}>
+                    <Link to="/" className="text-xl md:text-2xl font-bold   ">Free<span className='text-red-400'>lancify</span></Link>
+                </Fade>
             </div>
             <div className="navbar-center hidden lg:flex">
                 <ul className="menu menu-horizontal px-1">

@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLoaderData } from 'react-router';
 import Loading from '../Component/Loading';
+import { Fade } from 'react-awesome-reveal';
 
 const TaskDetails = () => {
 
@@ -21,11 +22,15 @@ const TaskDetails = () => {
     // console.log(taskDetails)
     return (
         <div className='lg:py-24 md:py-18 py-14'>
-            <h1 className='text-center text-3xl md:text-4xl lg:text-5xl font-bold md:mb-7 mb-5'>
-                Task <span className='text-red-400'>Details</span>
-            </h1>
 
-            <div className="card bg-base-100 card-lg shadow-sm max-w-4xl mx-auto">
+            <Fade direction='down' triggerOnce={true}>
+                <h1 className='text-center text-3xl md:text-4xl lg:text-5xl font-bold md:mb-7 mb-5'>
+                    Task <span className='text-red-400'>Details</span>
+                </h1>
+            </Fade>
+
+            <Fade direction='up' triggerOnce={true}>
+                <div className="card bg-base-100 card-lg shadow-sm max-w-4xl mx-auto">
                 <div className="card-body space-y-3">
 
                     <p className="flex-1 text-left md:text-center mb-7">
@@ -48,6 +53,7 @@ const TaskDetails = () => {
                     </div>
                 </div>
             </div>
+            </Fade>
         </div>
     );
 };

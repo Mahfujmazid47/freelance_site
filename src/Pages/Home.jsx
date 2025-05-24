@@ -4,6 +4,7 @@ import FeaturedTasks from '../Component/FeaturedTasks';
 import Step from '../Component/Step';
 import Stats from '../Component/Stats';
 import { useLoaderData } from 'react-router';
+import { Fade } from 'react-awesome-reveal';
 
 const Home = () => {
     const tasks = useLoaderData();
@@ -20,7 +21,9 @@ const Home = () => {
             {/* Featured Tasks Section */}
             <section className='max-w-7xl mx-auto lg:pt-30'>
                 <div>
-                    <h1 className='text-center text-3xl md:text-4xl lg:text-5xl font-bold md:mb-12 mb-5'>Featured   <span className='text-red-400'>Tasks</span></h1>
+                    <Fade direction='up' triggerOnce={true}>
+                        <h1 className='text-center text-3xl md:text-4xl lg:text-5xl font-bold md:mb-12 mb-5'>Featured   <span className='text-red-400'>Tasks</span></h1>
+                    </Fade>
                 </div>
                 <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5'>
                     {
