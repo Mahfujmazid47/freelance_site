@@ -1,10 +1,11 @@
 import React, { Suspense } from 'react';
-import { Outlet } from 'react-router';
+import { Outlet, useNavigation } from 'react-router';
 import Loading from '../Component/Loading';
 import Navbar from '../Component/Navbar';
 import Footer from '../Component/Footer';
 
 const MainLayout = () => {
+    const {state} = useNavigation();
     return (
         <div>
             <nav>
@@ -13,7 +14,7 @@ const MainLayout = () => {
 
             <main>
                 <Suspense fallback={<Loading></Loading>}>
-                    <Outlet></Outlet>
+                    {state == "loading" ? <Loading></Loading> : <Outlet></Outlet>}
                 </Suspense>
             </main>
 
