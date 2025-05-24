@@ -53,7 +53,12 @@ const Navbar = () => {
                         {links}
                     </ul>
                 </div>
-                <Link to="/" className="text-xl md:text-2xl font-bold   ">Free<span className='text-red-400'>lancify</span></Link>
+                <div className='flex items-center md:gap-1'>
+                    <div>
+                        <img className='w-8' src="https://cdn-icons-png.flaticon.com/128/8955/8955270.png" alt="" />
+                    </div>
+                    <Link to="/" className="text-xl md:text-2xl font-bold   ">Free<span className='text-red-400'>lancify</span></Link>
+                </div>
             </div>
             <div className="navbar-center hidden lg:flex">
                 <ul className="menu menu-horizontal px-1">
@@ -96,7 +101,8 @@ const Navbar = () => {
                                     <img className='w-10 h-10 object-contain rounded-full' src={user.photoURL} alt="" />
                                 </div>
                                 <ul tabIndex={0} className="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
-                                    <li className='py-4 text-xl font-semibold text-center'>{user.displayName}</li>
+                                    <li className=' text-sm font-semibold text-center'>{user.displayName}</li>
+                                    <li className='pb-2 text-sm font-semibold text-center'>{user.email}</li>
                                     <button onClick={handleLogOut} className='btn bg-red-400 text-white md:px-4 transition-all hover:font-semibold hover:rounded hover:duration-300 hover:ease-in-out hover:transform hover:scale-105 active:scale-95 hover:shadow-lg'>Log Out</button>
                                 </ul>
                             </div>

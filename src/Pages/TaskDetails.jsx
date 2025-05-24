@@ -26,16 +26,8 @@ const TaskDetails = () => {
                 .then(res => res.json())
                 .then(data => {
                     
-                    if (data.matchedCount) {
-                        Swal.fire({
-                            position: "center",
-                            icon: "success",
-                            title: "You Bid For This Task!",
-                            showConfirmButton: false,
-                            timer: 1500
-                        });
-                        // console.log('after update bid', data);
-                    }
+                    
+                    // console.log('after update bid', data);
                 })
             return updatedBid;
         });

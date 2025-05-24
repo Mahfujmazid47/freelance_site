@@ -6,8 +6,8 @@ import Swal from 'sweetalert2';
 
 const PostedTaskCard = ({ task, index, setMyTask, myTask }) => {
 
-// console.log(myTask);
-    
+    // console.log(myTask);
+console.log(task.bidCount)
 
     const handleDelete = (id) => {
         // console.log(id);
@@ -51,6 +51,10 @@ const PostedTaskCard = ({ task, index, setMyTask, myTask }) => {
         });
     }
 
+    const handleModal = (id) =>{
+        document.getElementById(`my_modal_${id}`).showModal()
+    }
+
     return (
         <tr>
             <th>
@@ -75,9 +79,23 @@ const PostedTaskCard = ({ task, index, setMyTask, myTask }) => {
 
 
                 <div className="join">
+
                     
-                        <button className="btn rounded-sm join-item text-white bg-sky-400 md:px-4 transition-all hover:font-semibold hover:rounded hover:duration-300 hover:ease-in-out hover:transform hover:scale-105 active:scale-95 hover:shadow-lg">Bids: {task.bidCount}</button>
-                    
+                    {/* Modal  */}
+                    <button className="btn rounded-sm join-item text-white bg-sky-400 md:px-4 transition-all hover:font-semibold hover:rounded hover:duration-300 hover:ease-in-out hover:transform hover:scale-105 active:scale-95 hover:shadow-lg" onClick={() =>handleModal(task._id)}>Bids</button>
+                    <dialog id={`my_modal_${task._id}`} className="modal modal-bottom sm:modal-middle">
+                        <div className="modal-box">
+                            
+                            <p className="py-4">Bids for this task : <span className='text-2xl text-red-400'>{task.bidCount}</span> </p>
+                            <div className="modal-action">
+                                <form method="dialog">
+                                    {/* if there is a button in form, it will close the modal */}
+                                    <button className="btn">Close</button>
+                                </form>
+                            </div>
+                        </div>
+                    </dialog>
+
                     <Link to={`/updateTask/${task._id}`}>
                         <button className="btn rounded-sm join-item text-white bg-black md:px-4 transition-all hover:font-semibold hover:rounded hover:duration-300 hover:ease-in-out hover:transform hover:scale-105 active:scale-95 hover:shadow-lg">Update</button>
                     </Link>

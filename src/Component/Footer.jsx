@@ -12,8 +12,14 @@ const Footer = () => {
     return (
         <footer className="footer footer-horizontal footer-center bg-red-400 text-primary-content p-10">
             <aside>
-                <Link to="/" className="text-xl md:text-2xl font-bold text-white  ">Freelancify</Link>
+             
 
+                <div className='flex items-center md:gap-1'>
+                    <div>
+                        <img className='w-8' src="https://cdn-icons-png.flaticon.com/128/8955/8955270.png" alt="" />
+                    </div>
+                    <Link to="/" className="text-xl text-white md:text-2xl font-bold   "><span className='text-black'>Free</span>lancify</Link>
+                </div>
 
                 <div className='py-3 text-white'>
                     {links}
