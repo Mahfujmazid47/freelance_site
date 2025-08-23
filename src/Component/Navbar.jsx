@@ -23,21 +23,21 @@ const Navbar = () => {
     }
 
     const links = <>
-        <NavLink className='p-2 hover:text-red-400 hover:bg-white md:px-4 transition-all hover:font-semibold hover:rounded hover:duration-300 hover:ease-in-out hover:transform hover:scale-105 active:scale-95 hover:shadow-lg' to="/">Home</NavLink>
+        <NavLink className='p-2 hover:text-red-400 md:px-4 transition-all font-semibold hover:border-b border-red-400 hover:duration-300 ' to="/">Home</NavLink>
 
-        {!user && (
+        {/* {!user && (
             <>
-                <NavLink className='p-2 hover:text-red-400 hover:bg-white md:px-4 transition-all hover:font-semibold hover:rounded hover:duration-300 hover:ease-in-out hover:transform hover:scale-105 active:scale-95 hover:shadow-lg' to="/login">Login</NavLink>
+                <NavLink className='p-2 hover:text-red-400 hover:bg-white md:px-4 transition-all hover:font-semibold hover:rounded hover:duration-300 ' to="/login">Login</NavLink>
 
-                <NavLink className='p-2 hover:text-red-400 hover:bg-white md:px-4 transition-all hover:font-semibold hover:rounded hover:duration-300 hover:ease-in-out hover:transform hover:scale-105 active:scale-95 hover:shadow-lg' to="/register">Register</NavLink>
+                <NavLink className='p-2 hover:text-red-400 hover:bg-white md:px-4 transition-all hover:font-semibold hover:rounded hover:duration-300 ' to="/register">Register</NavLink>
             </>
-        )}
+        )} */}
 
-        <NavLink className='p-2 hover:text-red-400 hover:bg-white md:px-4 transition-all hover:font-semibold hover:rounded hover:duration-300 hover:ease-in-out hover:transform hover:scale-105 active:scale-95 hover:shadow-lg' to="/browseTasks">Browse Tasks</NavLink>
+        <NavLink className='p-2 hover:text-red-400 md:px-4 transition-all font-semibold hover:border-b border-red-400 hover:duration-300 ' to="/browseTasks">Browse Tasks</NavLink>
 
-        <NavLink className='p-2 hover:text-red-400 hover:bg-white md:px-4 transition-all hover:font-semibold  hover:rounded hover:duration-300 hover:ease-in-out hover:transform hover:scale-105 active:scale-95 hover:shadow-lg' to="/addTask">Add Task</NavLink>
+        <NavLink className='p-2 hover:text-red-400 md:px-4 transition-all font-semibold hover:border-b border-red-400  hover:duration-300 ' to="/addTask">Add Task</NavLink>
 
-        <NavLink className='p-2 hover:text-red-400 hover:bg-white md:px-4 transition-all hover:font-semibold hover:rounded hover:duration-300 hover:ease-in-out hover:transform hover:scale-105 active:scale-95 hover:shadow-lg' to="/myPostedTasks">My Posted Tasks</NavLink>
+        <NavLink className='p-2 hover:text-red-400 md:px-4 transition-all font-semibold hover:border-b border-red-400 hover:duration-300 ' to="/myPostedTasks">My Posted Tasks</NavLink>
     </>
 
     return (
@@ -93,7 +93,7 @@ const Navbar = () => {
                 </div>
 
                 <div>
-                    {user && (
+                    {user ? (
                         <>
                             <div className="dropdown dropdown-hover dropdown-end cursor-pointer">
 
@@ -106,8 +106,14 @@ const Navbar = () => {
                                     <button onClick={handleLogOut} className='btn bg-red-400 text-white md:px-4 transition-all hover:font-semibold hover:rounded hover:duration-300 hover:ease-in-out hover:transform hover:scale-105 active:scale-95 hover:shadow-lg'>Log Out</button>
                                 </ul>
                             </div>
-                        </>
-                    )}
+                        </>)
+                        :
+                        (<>
+                            <NavLink className='btn bg-red-400 text-white md:px-4 mr-1 transition-all hover:font-semibold hover:rounded hover:duration-300 hover:ease-in-out hover:transform hover:scale-105 active:scale-95 hover:shadow-lg' to="/login">Login</NavLink>
+
+                            <NavLink className='btn hover:bg-red-400 hover:text-white md:px-4 transition-all hover:font-semibold hover:rounded btn-outline text-red-400 hover:duration-300 hover:ease-in-out hover:transform hover:scale-105 active:scale-95 hover:shadow-lg' to="/register">Register</NavLink>
+                        </>)
+                    }
                 </div>
             </div>
         </div>
